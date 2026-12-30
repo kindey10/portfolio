@@ -44,15 +44,91 @@ const jobs=[
 'I participated in the third season of Social Summer of Code. My wider open-source work includes contributions to Quinn across software design, cloud operations and reliability testing.']]]
 jobs.forEach(([n,r,d,f,s,k,p],i)=>{
  const logo=['isro.webp','drdo.webp','ota.svg','interns.webp','p15.webp'][i]
- const art='<div class="brandpic"><img loading="lazy" src="'+logo+'" alt=""></div>' 
+ const art='<div class="brandpic"><img loading="lazy" src="'+logo+'" alt=""></div>'
  btn('#jobs',art+'<b>'+n+'</b><span>'+r+'</span><small>'+d+'</small>',()=>feature(r,n+' · '+s,art,p,k,f?link(f,'Certificate'):''))
 })
-const skills={
-'Languages':{'Python':'I used Python for satellite image analysis at IIRS and circuit simulations at DRDO.','C++':'I programmed the RFID lock at OTAmation and use C++ for algorithm practice.','JavaScript':'I connected camera input, object detection and speech in Vision-46.','SQL':'I use SQL to work with relational data, including PostgreSQL in Sanskrit Setu.','C / Java / TypeScript':'I’m familiar with these through programming practice. C++ and Python are my main project languages.'},
-'Web development':{'React':'I built interfaces for the BreatheESG review workflow and F1 PitWall’s telemetry panels.','FastAPI':'F1 PitWall uses FastAPI to serve race session data.','WebSockets':'I streamed replay telemetry to the F1 dashboard over WebSockets.','Django REST Framework':'I implemented five data ingestion endpoints in BreatheESG.','PostgreSQL':'I worked with PostgreSQL on Sanskrit Setu’s learning data.','SQLite':'BreatheESG uses SQLite to store submitted records and review decisions.','Node.js / Express':'I built an API with permission checks and Zod request validation for a take-home exercise.'},
-'Machine learning':{'Google Earth Engine':'I processed Sentinel-2 imagery and computed spectral indices for forest screening.','scikit-learn':'I compared random forest models using spatial cross-validation at IIRS.','PyTorch':'I tested temporal neural networks on sequences of satellite observations.','TensorFlow.js':'Vision-46 runs COCO-SSD object detection in the browser.','OCR':'I used Tesseract.js to read text aloud in Vision-46.','Computer vision':'I worked with facial landmarks and visemes for Sanskrit pronunciation feedback.'},
-'Engineering':{'Git / GitHub':'I manage project code and open-source contributions with Git and GitHub.','System design':'I contributed to design discussions for Quinn. F1 PitWall separates the replay service from the dashboard.','Testing':'I worked on reliability testing for Quinn and debugged hardware communication at OTAmation.','Cloud & DevOps':'I contributed to cloud and DevOps work on Quinn. I deployed BreatheESG across Vercel and Render.','DSA':'I practise trees, graphs, dynamic programming and other algorithm problems in C++.','Qiskit':'I used Qiskit to design and simulate reversible circuits at DRDO.'}}
-Object.entries(skills).forEach(([t,items],i)=>{$('#stack').insertAdjacentHTML('beforeend','<article><h3>'+t+'</h3><div class=chips id=s'+i+'></div></article>');Object.entries(items).forEach(([n,p])=>btn('#s'+i,n,()=>show(n,'<p>'+p+'</p>')))})
+const groups=[
+['Languages',[
+ ['Python','IIRS · ISRO|SAG · DRDO','I processed satellite images and simulated quantum circuits.'],
+ ['JavaScript','Vision-46|VeritAz','I connected browser camera input to object detection and built video checks for a Chrome extension.'],
+ ['C++','OTAmation Tech Labs','I wrote firmware for an RFID lock and debugged the card reader connection.'],
+ ['SQL','Sanskrit Setu|BreatheESG','I worked with relational data for pronunciation practice and record reviews.'],
+ ['TypeScript','Programming practice','Types for function inputs, objects and API responses.'],
+ ['Java','Programming practice','Classes, collections and object-oriented programming.'],
+ ['C','Programming practice','Pointers, arrays and memory management.']]],
+['Frontend & deployment',[
+ ['React','F1 PitWall|BreatheESG','I built dashboard panels and a review interface for submitted records.'],
+ ['HTML','Vision-46','I structured the controls for camera access and text recognition.'],
+ ['CSS','Portfolio','I used media queries to adapt the sidebar and project grid to smaller screens.'],
+ ['Web Speech API','Vision-46','I turned recognised text and object labels into spoken feedback.'],
+ ['Three.js','F1 PitWall','I used a 3D scene to show race replays.'],
+ ['Vercel','Vision-46|BreatheESG','I deployed the accessibility app and review console frontend.'],
+ ['Render','BreatheESG','I deployed the API separately from the React frontend.']]],
+['Backend & databases',[
+ ['FastAPI','F1 PitWall','I served race data and handled non-blocking session loading.'],
+ ['WebSockets','F1 PitWall','I streamed telemetry to the dashboard during replays.'],
+ ['Django','BreatheESG','I built a backend for ingesting and reviewing operational data.'],
+ ['Django REST Framework','BreatheESG','I implemented five endpoints for three sources of operational data.'],
+ ['Node.js','API take-home project','I built a service that checks permissions before executing requests.'],
+ ['Express','API take-home project','I routed requests and validated their inputs with Zod.'],
+ ['REST APIs','BreatheESG|F1 PitWall','I built endpoints for CSV ingestion and race session loading.'],
+ ['PostgreSQL','Sanskrit Setu','I worked with learner data for pronunciation feedback.'],
+ ['SQLite','BreatheESG','I stored submitted records and review decisions.'],
+ ['MySQL','Database practice','Relational tables, joins and SQL queries.'],
+ ['RBAC','API take-home project','I restricted actions according to the caller’s role and permissions.']]],
+['ML & data',[
+ ['PyTorch','IIRS · ISRO','I trained temporal networks on satellite observations and verified saved checkpoints.'],
+ ['scikit-learn','IIRS · ISRO','I evaluated random forests using five spatial folds.'],
+ ['Google Earth Engine','IIRS · ISRO','I processed eight years of Sentinel-2 imagery.'],
+ ['CNN','IIRS · ISRO','I compared a temporal CNN-LSTM with other models for forest change screening.'],
+ ['LSTM','IIRS · ISRO','I modelled changes in satellite observations over time.'],
+ ['Random Forest','IIRS · ISRO','I compared vegetation-only and multi-index models using spatial cross-validation.'],
+ ['Feature Engineering','IIRS · ISRO','I combined vegetation, soil and built-up indices to screen for persistent change.'],
+ ['TensorFlow','Machine learning practice','Building and training neural networks.'],
+ ['NumPy','Data analysis practice','Numerical arrays and vectorised operations.'],
+ ['pandas','Data analysis practice','Cleaning, grouping and comparing tabular observations.'],
+ ['Rasterio','Geospatial analysis practice','Reading raster bands and working with georeferenced data.'],
+ ['Qiskit','SAG · DRDO','I simulated reversible circuits and compared circuit depth.']]],
+['Computer vision',[
+ ['TensorFlow.js','Vision-46','I ran a pretrained detection model directly in the browser.'],
+ ['COCO-SSD','Vision-46','I identified objects in frames from the camera.'],
+ ['Object Detection','Vision-46','I filtered repeated detections to reduce unnecessary voice alerts.'],
+ ['Tesseract.js','Vision-46','I extracted printed text from camera images.'],
+ ['OCR','Vision-46','I connected text recognition to spoken feedback.'],
+ ['Computer Vision','Sanskrit Setu','I mapped lip movements to visemes for pronunciation feedback.'],
+ ['MediaPipe','Facial landmark analysis','I worked with face landmarks to track visible movements.'],
+ ['OpenCV','Computer vision practice','Image processing and frame analysis.']]],
+['Cloud & tools',[
+ ['Git','Quinn|Personal projects','I tracked source changes and managed contributions.'],
+ ['GitHub','Open source|Personal projects','I maintain project repositories and share code.'],
+ ['Cloud & DevOps','Quinn','I contributed to cloud operations and software reliability work.'],
+ ['AWS','Cloud fundamentals','Compute, storage and deployment concepts.'],
+ ['Azure','Cloud fundamentals','Cloud services and application hosting.'],
+ ['Docker','Development tools','Container images and reproducible environments.'],
+ ['GitHub Actions','Automation practice','Workflow triggers and automated checks.'],
+ ['CI/CD','DevOps practice','Automating build, test and deployment steps.'],
+ ['Linux','Development tools','Shell commands, processes and file permissions.'],
+ ['Postman','API testing practice','Sending requests and inspecting responses.']]],
+['Engineering & testing',[
+ ['System Design','Quinn|F1 PitWall','I considered component dependencies and separated replay processing from the dashboard.'],
+ ['Testing','Quinn','I checked how code changes affected existing behaviour.'],
+ ['Unit Testing','Testing practice','Checking individual functions against expected results and edge cases.'],
+ ['API Testing','API practice','Checking inputs, error responses and permissions.'],
+ ['Debugging','OTAmation Tech Labs','I debugged SPI communication between a reader and its controller.'],
+ ['RFID','OTAmation Tech Labs','I programmed a door lock to check RFID cards before granting access.'],
+ ['OOP','Programming practice','Classes, encapsulation and inheritance.']]],
+['Computer science',[
+ ['Data Structures and Algorithms','C++ practice','I solve problems involving trees, graphs and dynamic programming.'],
+
+ ['Database Management Systems','B.Tech coursework','Relational design, normalisation and transactions.'],
+ ['Operating Systems','B.Tech coursework','Processes, memory management and scheduling.'],
+ ['Computer Networks','B.Tech coursework','Protocols, routing and client-server communication.'],
+ ['Software Engineering','B.Tech coursework','Design, implementation, testing and maintenance.']]]
+]
+groups.forEach(([title,items],i)=>{
+ $('#stack').insertAdjacentHTML('beforeend','<article><h3>'+title+'</h3><div class=chips id=s'+i+'></div></article>')
+ items.forEach(([name,places,detail])=>btn('#s'+i,name,()=>show(name,'<p><strong>'+places.split('|').join(' · ')+'</strong></p><p>'+detail+'</p>')))
+})
 const projects=[
 ['F1 PitWall','FastAPI · React · Three.js','I extended a race replay engine with ten dashboard panels. WebSockets stream telemetry, and cached Apache Arrow sessions let the dashboard reuse previously processed race data.','kindey-f1-pitwall-ai'],
 ['Vision-46','TensorFlow.js · OCR · Web Speech','A browser-based assistant that identifies objects and reads text aloud. I filtered repeated detections so the same object wouldn’t trigger a constant stream of voice alerts. Winner at HackVerse 2025.','Vision-46','https://vision-46-9ba1.vercel.app/'],
@@ -140,9 +216,12 @@ function cert(f){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)cert(b.dataset.doc)})
 ;[1,2,4].forEach(i=>{
- const [event,place,pic]=results[i],el=document.createElement('article')
- el.innerHTML='<button class=podium><span class=medal>'+(i===4?'3':'1')+'</span><img loading="lazy" src="'+photo(pic)+'" alt=""><b>'+event.split(' ')[0]+'</b><small>'+projects[i][0]+' · '+event.split(' ')[1]+'</small></button><div class=proof>'+proofs(i)+'</div>'
- el.querySelector('.podium').onclick=()=>openProject(i,true);$('#wins').append(el)
+ const [event,place]=results[i]
+ const name=event.split(' ')[0], project=projects[i][0]
+ const trophy=btn('#awards','<i>'+(i===4?'3rd':'1st')+'</i><span><b>'+name+'</b><small>'+project+'</small></span>',()=>openProject(i,true))
+ trophy.setAttribute('aria-label',event+' · '+place+' · '+project+' · View details')
+ trophy.title=event+' · '+place
+
 })
 ;[['Smart India Hackathon','Top 5 · Internal round, 2024'],['She Ideates','Top 15 of 200 · GeeksforGeeks','sheideates.webp'],['Myntra HackerRamp','Round 3 shortlist · WeForShe 2024','myntra.webp']].forEach(([t,s,f])=>$('#others').insertAdjacentHTML('beforeend','<article><div><b>'+t+'</b><small>'+s+'</small></div>'+(f?'<div class=proof><button data-doc="'+f+'">Certificate</button></div>':'')+'</article>'))
 ;['image(7).webp','azure.webp','bobble.webp'].forEach(f=>btn('#certs',documents[f][0],()=>cert(f)))
